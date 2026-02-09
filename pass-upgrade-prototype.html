@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annual Pass Upgrade Prototype</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Push Notification Mockup */
+        .notification-mockup {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .notification-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .app-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .notification-time {
+            font-size: 12px;
+            color: #999;
+            margin-left: auto;
+        }
+
+        .notification-body {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .notification-body:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .notification-message {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .notification-submessage {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Upgrade Page */
+        .upgrade-page {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .credit-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .credit-amount {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .credit-description {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .tickets-purchased {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        .tickets-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #333;
+        }
+
+        .ticket-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .ticket-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Card-based layout for passes */
+        .passes-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+
+        .pass-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .pass-card-header {
+            padding: 24px;
+            text-align: center;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .explorer-header {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1) 0%, rgba(68, 160, 141, 0.1) 100%);
+            border-bottom-color: #44A08D;
+        }
+
+        .adventurer-header {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);
+            border-bottom-color: #F5576C;
+        }
+
+        .legend-header {
+            background: linear-gradient(135deg, rgba(250, 112, 154, 0.1) 0%, rgba(254, 225, 64, 0.1) 100%);
+            border-bottom-color: #FA709A;
+        }
+
+        .pass-card-body {
+            padding: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .feature-item:last-of-type {
+            border-bottom: none;
+            margin-bottom: 16px;
+        }
+
+        .feature-label {
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .feature-value {
+            font-weight: 600;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .pass-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .pass-price {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .pass-price-person {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .checkmark {
+            color: #28a745;
+            font-size: 20px;
+        }
+
+        .cross {
+            color: #dc3545;
+            font-size: 20px;
+        }
+
+        .price-breakdown {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .price-row.total {
+            font-size: 18px;
+            font-weight: 700;
+            padding-top: 12px;
+            border-top: 2px solid rgba(255,255,255,0.3);
+            margin-top: 12px;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 18px 24px;
+            background: white;
+            color: #1a1a1a;
+            border: 3px solid white;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: #f8f9fa;
+        }
+
+        .explorer-gradient {
+            background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+        }
+
+        .adventurer-gradient {
+            background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
+        }
+
+        .legend-gradient {
+            background: linear-gradient(135deg, #FA709A 0%, #FEE140 100%);
+        }
+
+        .text-detail {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .upgrade-page {
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .pass-name {
+                font-size: 20px;
+            }
+
+            /* Stack passes vertically on mobile */
+            .passes-container {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .pass-card {
+                width: 100%;
+            }
+
+            .pass-card-body {
+                padding: 20px;
+            }
+
+            .feature-label {
+                font-size: 13px;
+            }
+
+            .feature-value {
+                font-size: 13px;
+            }
+
+            .price-breakdown {
+                margin: 16px 0;
+                border-radius: 12px;
+            }
+
+            .cta-button {
+                font-size: 16px;
+                padding: 16px 20px;
+            }
+
+            .credit-banner {
+                padding: 20px;
+            }
+
+            .credit-amount {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Push Notification Mockup -->
+        <div class="notification-mockup">
+            <div class="notification-header">
+                <div class="app-icon">🎢</div>
+                <div>
+                    <div class="notification-title">Wondervale</div>
+                </div>
+                <div class="notification-time">now</div>
+            </div>
+            <div class="notification-body" onclick="scrollToUpgrade()">
+                <div class="notification-message">
+                    🎉 Hey superstar! Hope you had a blast yesterday! 
+                </div>
+                <div class="notification-submessage">
+                    Want to keep the adventure going ALL YEAR? We saved your ticket credit just for you! ✨ Psst...it's waiting for 7 more days! ⏰
+                </div>
+            </div>
+        </div>
+
+        <!-- Upgrade Page -->
+        <div class="upgrade-page" id="upgrade-section">
+            <div class="page-header">
+                <div class="page-title">Love Yesterday? Imagine 365 Days of Fun! 🎊</div>
+                <div class="page-subtitle">Your adventure doesn't have to end – let's keep the good times rolling all year!</div>
+            </div>
+
+            <div class="credit-banner">
+                <div class="credit-amount">$300</div>
+                <div class="credit-description">Available Ticket Credit</div>
+            </div>
+
+            <div class="tickets-purchased">
+                <div class="tickets-title">Your Tickets from Yesterday:</div>
+                <div class="ticket-item">
+                    <span>2 Adult Tickets @ $100 each</span>
+                    <span>$200</span>
+                </div>
+                <div class="ticket-item">
+                    <span>2 Kids Tickets @ $50 each</span>
+                    <span>$100</span>
+                </div>
+                <div class="ticket-item" style="font-weight: 700; color: #667eea;">
+                    <span>Total Credit Applied</span>
+                    <span>$300</span>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="passes-container">
+                <!-- Explorer Pass -->
+                <div class="pass-card">
+                    <div class="pass-card-header explorer-header">
+                        <div class="pass-name" style="color: #44A08D;">Explorer</div>
+                        <div class="pass-price">$159</div>
+                        <div class="pass-price-person">per person</div>
+                    </div>
+                    <div class="pass-card-body">
+                        <div class="feature-item">
+                            <span class="feature-label">Unlimited Admission</span>
+                            <span class="feature-value"><span class="checkmark">✓</span></span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Blackout Dates</span>
+                            <span class="feature-value">~30 peak days</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Free Parking</span>
+                            <span class="feature-value"><span class="cross">✗</span></span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Guest Tickets Discount</span>
+                            <span class="feature-value">10% off</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Food & Merchandise Discount</span>
+                            <span class="feature-value">10% off</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Early Park Entry</span>
+                            <span class="feature-value"><span class="cross">✗</span></span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Exclusive Events Access</span>
+                            <span class="feature-value"><span class="cross">✗</span></span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Season Photo Downloads</span>
+                            <span class="feature-value"><span class="cross">✗</span></span>
+                        </div>
+                        
+                        <div class="price-breakdown explorer-gradient">
+                            <div class="price-row">
+                                <span>4 Passes × $159</span>
+                                <span>$636</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Ticket Credit</span>
+                                <span>-$300</span>
+                            </div>
+                            <div class="price-row total">
+                                <span>You Pay Today</span>
+                                <span>$336</span>
+                            </div>
+                            <div class="text-detail">$84 per pass after credit</div>
+                            <button class="cta-button">Upgrade to Explorer Pass</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adventurer Pass -->
+                <div class="pass-card">
+                    <div class="pass-card-header adventurer-header">
+                        <div class="pass-name" style="color: #F5576C;">Adventurer</div>
+                        <div class="pass-price">$199</div>
+                        <div class="pass-price-person">per person</div>
+                    </div>
+                    <div class="pass-card-body">
+                        <div class="feature-item">
+                            <span class="feature-label">Unlimited Admission</span>
+                            <span class="feature-value"><span class="checkmark">✓</span></span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Blackout Dates</span>
+                            <span class="feature-value">~15 peak days</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Free Parking</span>
+                            <span class="feature-value"><span class="checkmark">✓</span></span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Guest Tickets Discount</span>
+                            <span class="feature-value">20% off</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Food & Merchandise Discount</span>
+                            <span class="feature-value">15% off</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Early Park Entry</span>
+                            <span class="feature-value">Select days</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Exclusive Events Access</span>
+                            <span class="feature-value"><span class="cross">✗</span></span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Season Photo Downloads</span>
+                            <span class="feature-value"><span class="cross">✗</span></span>
+                        </div>
+                        
+                        <div class="price-breakdown adventurer-gradient">
+                            <div class="price-row">
+                                <span>4 Passes × $199</span>
+                                <span>$796</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Ticket Credit</span>
+                                <span>-$300</span>
+                            </div>
+                            <div class="price-row total">
+                                <span>You Pay Today</span>
+                                <span>$496</span>
+                            </div>
+                            <div class="text-detail">$124 per pass after credit</div>
+                            <button class="cta-button">Upgrade to Adventurer Pass</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legend Pass -->
+                <div class="pass-card">
+                    <div class="pass-card-header legend-header">
+                        <div class="pass-name" style="color: #FA709A;">Legend</div>
+                        <div class="pass-price">$249</div>
+                        <div class="pass-price-person">per person</div>
+                    </div>
+                    <div class="pass-card-body">
+                        <div class="feature-item">
+                            <span class="feature-label">Unlimited Admission</span>
+                            <span class="feature-value"><span class="checkmark">✓</span></span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Blackout Dates</span>
+                            <span class="feature-value">No blackouts</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Free Parking</span>
+                            <span class="feature-value"><span class="checkmark">✓</span></span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Guest Tickets Discount</span>
+                            <span class="feature-value">25% off</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Food & Merchandise Discount</span>
+                            <span class="feature-value">20% off</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Early Park Entry</span>
+                            <span class="feature-value"><span class="checkmark">✓</span></span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Exclusive Events Access</span>
+                            <span class="feature-value"><span class="checkmark">✓</span></span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-label">Season Photo Downloads</span>
+                            <span class="feature-value"><span class="checkmark">✓</span></span>
+                        </div>
+                        
+                        <div class="price-breakdown legend-gradient">
+                            <div class="price-row">
+                                <span>4 Passes × $249</span>
+                                <span>$996</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Ticket Credit</span>
+                                <span>-$300</span>
+                            </div>
+                            <div class="price-row total">
+                                <span>You Pay Today</span>
+                                <span>$696</span>
+                            </div>
+                            <div class="text-detail">$174 per pass after credit</div>
+                            <button class="cta-button">Upgrade to Legend Pass</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; color: #666; font-size: 14px; margin-top: 30px;">
+                <p>💡 <strong>Pro tip:</strong> Your ticket credit is valid for 14 days from your visit!</p>
+                <p style="margin-top: 8px;">Questions? Our guest services team is here to help 24/7</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function scrollToUpgrade() {
+            document.getElementById('upgrade-section').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Add click handlers to CTA buttons
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const passType = this.textContent.split('to ')[1];
+                alert(`Proceeding to checkout for ${passType}! 🎉\n\nIn the full version, this would take you to a secure payment page.`);
+            });
+        });
+    </script>
+</body>
+</html>
